@@ -88,7 +88,7 @@ jobs:
           for i in 1 2 3; do arduino-cli core install "esp32:esp32@$ESP32_CORE_VERSION" && break; sleep 30; done
       - name: Compile
         run: arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all --output-dir build firmware/star_tracker
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: star_tracker-esp32
           path: build/*.bin
